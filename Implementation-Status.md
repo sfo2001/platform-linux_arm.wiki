@@ -94,7 +94,7 @@ See [[Python Codebase Analysis]] for the original security audit and fix verific
 
 ### Examples: Complete Coverage [DONE] COMPLETE
 
-**19 Total Examples** across all frameworks:
+**21 Total Examples** across all frameworks (19 pre-v1.9.0 + 2 added in v1.9.0):
 
 **lgpio (5 examples)**:
 - [DONE] lgpio-blink - Basic GPIO blink
