@@ -1,8 +1,8 @@
 # Framework Selection Guide
 
-**Last Updated**: 2025-11-19
-**Platform Version**: 1.8.0
-**Decision**: Dual-framework strategy with **libgpiod** and **lgpio** as primary options
+**Last Updated**: 2026-04-04
+**Platform Version**: 1.9.0
+**Decision**: Dual-framework strategy with **libgpiod** and **lgpio** as primary options; **arduino-bridge** for Arduino Uno Q
 
 ---
 
@@ -29,6 +29,7 @@ Both frameworks work on all Raspberry Pi models including Pi 5. Legacy framework
 | Rapid prototyping | **lgpio** | Single library, simpler setup |
 | Production deployment | **libgpiod** | Future-proof, official standard |
 | Pi 5 with DMA timing | Neither | Use kernel interfaces; DMA not available |
+| **Arduino Uno Q** | **arduino-bridge** | Only supported framework for this board |
 
 ---
 
@@ -81,6 +82,25 @@ Both frameworks work on all Raspberry Pi models including Pi 5. Legacy framework
 
 ---
 
+---
+
+#### arduino-bridge — Arduino Uno Q Only
+
+**Best for**: Arduino Uno Q projects (not applicable to Raspberry Pi or other SBCs)
+
+**How it works**: MsgPack-RPC client over the `arduino-router` Unix socket
+(`/var/run/arduino-router.sock`). Calls methods registered by MCU firmware on the
+STM32U585 via `Bridge.provide()`.
+
+**Important**: Not a generic GPIO framework. The arduino-router defines no method names —
+they are free-form strings agreed between MCU sketch and Linux client.
+
+**Status**: Community testing — not validated on physical hardware by maintainer.
+
+**See**: [[Arduino Uno Q]] for full setup guide.
+
+---
+
 ### Tier 2: Legacy Support Only
 
 #### pigpio - DEPRECATED
@@ -117,19 +137,20 @@ Both frameworks work on all Raspberry Pi models including Pi 5. Legacy framework
 
 ## Comparison Matrix
 
-| Feature | libgpiod | lgpio | pigpio | WiringPi |
-|---------|----------|-------|--------|----------|
-| **Raspberry Pi 5** | Yes | Yes | No | Partial |
-| **All Pi models** | Yes | Yes | Pi 1-4 only | Pi 1-5 (limited) |
-| **Other SBCs** | Yes | Limited | No | No |
-| **GPIO** | Yes | Yes | Yes | Yes |
-| **I2C** | No | Yes | Yes | Yes |
-| **SPI** | No | Yes | Yes | Yes |
-| **PWM** | No | Yes | Yes | Yes |
-| **Cross-compilation** | Yes | Yes | Yes | No |
-| **Kernel-enforced exclusivity** | Yes | No | No | No |
-| **State persistence** | Config needed | Yes | Yes | Yes |
-| **Actively maintained** | Yes (kernel) | Yes | No | Minimal (GC2) |
+| Feature | libgpiod | lgpio | pigpio | WiringPi | arduino-bridge |
+|---------|----------|-------|--------|----------|----------------|
+| **Raspberry Pi 5** | Yes | Yes | No | Partial | No |
+| **All Pi models** | Yes | Yes | Pi 1-4 only | Pi 1-5 (limited) | No |
+| **Other SBCs** | Yes | Limited | No | No | No |
+| **Arduino Uno Q** | No | No | No | No | **Only** |
+| **GPIO** | Yes | Yes | Yes | Yes | Via MCU RPC |
+| **I2C** | No | Yes | Yes | Yes | Via MCU RPC |
+| **SPI** | No | Yes | Yes | Yes | Via MCU RPC |
+| **PWM** | No | Yes | Yes | Yes | Via MCU RPC |
+| **Cross-compilation** | Yes | Yes | Yes | No | Yes (AArch64) |
+| **Kernel-enforced exclusivity** | Yes | No | No | No | N/A |
+| **State persistence** | Config needed | Yes | Yes | Yes | N/A |
+| **Actively maintained** | Yes (kernel) | Yes | No | Minimal (GC2) | Yes |
 
 ---
 
@@ -196,6 +217,10 @@ Both frameworks work on all Raspberry Pi models including Pi 5. Legacy framework
 ### Legacy Examples
 - `examples/pigpio-blink/` - pigpio LED blink (Pi 1-4 only)
 - `examples/wiringpi-blink/` - WiringPi LED blink (native only)
+
+### Arduino Uno Q Examples
+- `examples/arduino-uno-q-hello/` - bare-metal AArch64 hello-world
+- `examples/arduino-bridge-blink/` - GPIO blink via MsgPack-RPC with MCU companion sketch
 
 ---
 

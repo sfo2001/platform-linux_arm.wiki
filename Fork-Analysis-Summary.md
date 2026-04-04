@@ -298,12 +298,12 @@ For current phase status, completed work, and detailed progress tracking, see [[
 | **CI/CD** | Multi-platform | - | - | - | Only platform has CI |
 | **Upload Protocols** | SCP/rsync/SSH | - | - | SCP | Platform has more options |
 | **GDB Debugging** | Remote GDB | - | - | Remote GDB | Both available |
-| **Arduino API** | - | - | RaspIArduino | - | Only ferbar has this |
+| **Arduino API / MCU bridge** | arduino-bridge (v1.9.0) | - | RaspIArduino | - | arduino-bridge targets Arduino Uno Q (MsgPack-RPC); ferbar's RaspIArduino targets RPi (piduino) |
 | **Testing** | 81 tests | - | - | - | Only platform has tests |
 | **Type Safety** | PEP 484 type hints | - | - | - | Only platform has this |
 | **Security Docs** | Comprehensive | - | - | - | Only platform has this |
 
-**Summary**: Platform provides the most complete feature set. ferbar uniquely offers Arduino API compatibility.
+**Summary**: Platform provides the most complete feature set. v1.9.0 adds arduino-bridge for Arduino Uno Q (MsgPack-RPC). ferbar's RaspIArduino (Arduino API on Pi via piduino) remains a deferred Phase 4 item.
 
 ### Implementation Quality Comparison
 
@@ -436,4 +436,4 @@ Platform is production-ready for professional embedded Linux development on Rasp
 
 **Document Version:** 2.0
 **Last Updated:** 2025-11-16 (Status refresh for v1.8.0)
-**Next Review:** After Phase 4 planning or v1.9.0 release
+**Next Review:** After Phase 4 planning or v2.0.0 release

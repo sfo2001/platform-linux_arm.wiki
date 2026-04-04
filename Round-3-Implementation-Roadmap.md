@@ -1,3 +1,5 @@
+> 📚 **Research Archive** — This page documents the implementation roadmap as of November 2025 (v1.7→v1.8 sprint). Completion percentages reflect the state at that time; the platform has progressed significantly since. For current status see [[Implementation-Status]].
+
 # Round 3 - Implementation Roadmap: Platform Linux ARM Modernization
 
 **Date**: 2025-11-09

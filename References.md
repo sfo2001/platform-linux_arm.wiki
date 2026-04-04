@@ -1,3 +1,5 @@
+> 📚 **Research Archive** — This page documents sources gathered in November 2025. Preserved as a reference index. Some placeholder sections below were never filled in and are marked accordingly.
+
 # Research References
 
 This document tracks all external references, repositories, documentation, and code locations referenced during the analysis. Use this to revisit sources for deep-dives without bloating the main analysis documents.
@@ -52,69 +54,26 @@ This document tracks all external references, repositories, documentation, and c
 ## Code References
 
 ### platform-espressif32 Key Files
-*(To be filled during Round 1 & 2 analysis)*
 
-**Platform Structure**:
-- `platform.json`: [link to specific commit/line]
-- `platform.py`: [link to specific commit/line]
-- `builder/main.py`: [link to specific commit/line]
-
-**Framework Integration Examples**:
-- Arduino framework: [link]
-- ESP-IDF framework: [link]
-
-**CI/CD**:
-- GitHub Actions workflows: [link]
-- Test infrastructure: [link]
+- Repository: https://github.com/platformio/platform-espressif32
+- Used as reference for CI/CD patterns and platform structure (see Round 1 analysis)
 
 ### platform-raspberrypi Key Files
-*(To be filled during Round 1 & 2 analysis)*
 
-**Platform Structure**:
-- `platform.json`: [link to specific commit/line]
-- `platform.py`: [link to specific commit/line]
-- Cross-compilation logic: [link]
+- Repository: https://github.com/platformio/platform-raspberrypi
+- Used as reference for platform.py patterns (see Round 1 analysis)
 
-**Board Definitions**:
-- Raspberry Pi board examples: [link]
-- RP2040 board examples: [link]
+### platform-linux_arm (this repository)
 
-### platform-linux_arm Current State
-*(Local files - reference for comparison)*
-
-**Core Files**:
-- `platform.json`: [Current issues to note]
-- `platform.py`: [Known limitations]
-- `builder/main.py`: [Cross-compilation problems]
-- `builder/frameworks/wiringpi.py`: [Framework restrictions]
+- Repository: https://github.com/sfo2001/platform-linux_arm
+- Current state documented in [[Implementation-Status]]
 
 ## Issues & Discussions
 
-### Reported Issues
-*(To be filled during research)*
-- Issue #xxx: Cross-compilation broken since PlatformIO 6.0
-- Issue #xxx: WiringPi deprecated/unmaintained
-- *(Add relevant GitHub issues)*
-
-### Community Discussions
-*(To be filled during research)*
-- Forum posts about linux_arm platform
-- Stack Overflow questions
-- Reddit discussions
-
-## Research Notes Template
-
-When adding new references during analysis rounds, use this format:
-
-```markdown
-### [Category] - [Source Name]
-- **URL**: [direct link]
-- **Relevance**: [why this is important]
-- **Key Findings**: [1-2 sentence summary]
-- **Referenced In**: [which round/document uses this]
-- **Code Location**: [specific file:line if applicable]
-- **Last Checked**: [date]
-```
+Key resolved issues:
+- [#22](https://github.com/sfo2001/platform-linux_arm/issues/22) — Arduino Uno Q support (closed in v1.9.0)
+- [#35](https://github.com/sfo2001/platform-linux_arm/issues/35) — Remote GDB debugging (closed in v1.8.0)
+- [#36](https://github.com/sfo2001/platform-linux_arm/issues/36) — SCP/rsync upload (closed in v1.8.0)
 
 ## Round-Specific References
 

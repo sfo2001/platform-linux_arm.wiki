@@ -1,3 +1,5 @@
+> 📚 **Research Archive** — This page documents analysis conducted in November 2025 during the v1.7→v1.8 modernization sprint. Preserved for historical context and decision transparency. For current status see [[Implementation-Status]].
+
 # Platform Linux ARM Modernization - Research Index
 
 This directory contains iterative research and analysis for modernizing the platform-linux_arm to match the quality and functionality of other PlatformIO platforms.

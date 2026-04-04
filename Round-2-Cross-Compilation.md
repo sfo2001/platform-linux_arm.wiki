@@ -1,3 +1,5 @@
+> 📚 **Research Archive** — This page documents analysis conducted in November 2025 during the v1.7→v1.8 modernization sprint. Preserved for historical context and decision transparency. For current status see [[Implementation-Status]].
+
 # Round 2 - Priority 1: Cross-Compilation Fixes
 
 **Date**: 2025-11-09

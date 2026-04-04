@@ -2,8 +2,9 @@
 **Platform Linux ARM - Code Quality, Security & Best Practices Review**
 
 **Date:** 2025-11-14
-**Scope:** All Python source files in platform-linux_arm repository
-**Reviewer:** Claude Code Analysis
+**Scope:** All Python source files in platform-linux_arm repository (v1.8.0 era)
+**Reviewer:** AI-assisted analysis (Claude Code) — findings reviewed and fixes implemented by maintainer
+**Note:** CVSS severity scores are AI-generated estimates, not verified by a human security auditor. Critical findings have been fixed; see status markers below.
 
 ---
 
